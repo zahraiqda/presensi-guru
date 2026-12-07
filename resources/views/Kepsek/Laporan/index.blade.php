@@ -264,10 +264,10 @@
                     <thead class="bg-biru-muda border-b border-garis text-biru-tua text-xs font-bold uppercase tracking-wider">
                         <tr>
                             <th class="px-6 py-4">Nama Guru & Staf</th>
-                            <th class="px-6 py-4 text-center">Hadir (Tepat Waktu)</th>
-                            <th class="px-6 py-4 text-center">Hadir (Terlambat)</th>
-                            <th class="px-6 py-4 text-center">Sakit</th>
-                            <th class="px-6 py-4 text-center">Izin</th>
+                            <th class="px-6 py-4 text-center whitespace-nowrap">Hadir (Tepat Waktu)</th>
+                            <th class="px-6 py-4 text-center whitespace-nowrap">Hadir (Terlambat)</th>
+                            <th class="px-6 py-4 text-center whitespace-nowrap">Sakit</th>
+                            <th class="px-6 py-4 text-center whitespace-nowrap">Izin</th>
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-garis">

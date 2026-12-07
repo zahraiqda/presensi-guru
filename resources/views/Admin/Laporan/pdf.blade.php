@@ -178,20 +178,23 @@
         table.table-data th, 
         table.table-data td {
             border: 1px solid #e2d9c6;
-            padding: 8px 10px;
+            padding: 7px 9px;
             text-align: left;
+            vertical-align: middle;
         }
         table.table-data th {
             background-color: #1f3a6e;
             color: #ffffff;
             font-weight: bold;
             text-transform: uppercase;
-            font-size: 10px;
-            letter-spacing: 0.5px;
+            font-size: 9.5px;
+            letter-spacing: 0.4px;
         }
         table.table-data tr:nth-child(even) {
             background-color: #faf8f3;
         }
+        table.table-data th.text-center,
+        table.table-data td.text-center,
         .text-center {
             text-align: center;
         }
@@ -297,12 +300,15 @@
     <table class="table-data">
         <thead>
             <tr>
-                <th style="width: 5%;" class="text-center">No</th>
-                <th style="width: 31%;">Nama Guru & Staf</th>
-                <th style="width: 18%;" class="text-center">Hadir (Tepat Waktu)</th>
-                <th style="width: 18%;" class="text-center">Hadir (Terlambat)</th>
-                <th style="width: 14%;" class="text-center">Sakit</th>
-                <th style="width: 14%;" class="text-center">Izin</th>
+                <th rowspan="2" style="width: 5%;" class="text-center">No</th>
+                <th rowspan="2" style="width: 43%;">Nama Guru & Staf</th>
+                <th colspan="2" class="text-center">Hadir (Masuk)</th>
+                <th rowspan="2" style="width: 12%;" class="text-center">Sakit</th>
+                <th rowspan="2" style="width: 12%;" class="text-center">Izin</th>
+            </tr>
+            <tr>
+                <th style="width: 14%; background-color: #274785;" class="text-center">Tepat Waktu</th>
+                <th style="width: 14%; background-color: #274785;" class="text-center">Terlambat</th>
             </tr>
         </thead>
         <tbody>

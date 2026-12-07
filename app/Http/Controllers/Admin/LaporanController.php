@@ -283,7 +283,7 @@ class LaporanController extends Controller
 
         $logHarian = $rawLog->groupBy(function ($item) {
             return $item->tanggal->toDateString() . '_' . $item->guru_id;
-        })->map(function ($items) {
+        })->map(function ($items) use ($pengaturan) {
             $pertama = $items->first();
             $guru = $pertama->guru;
             $tanggal = $pertama->tanggal;
@@ -312,6 +312,7 @@ class LaporanController extends Controller
                 'lat_pulang' => $pulang?->latitude,
                 'long_pulang' => $pulang?->longitude,
                 'status' => $status,
+                'terlambat' => $masuk ? $masuk->isTerlambat($pengaturan) : false,
                 'keterangan' => $sakit?->keterangan ?? $izin?->keterangan ?? null,
                 'bukti_sakit' => $sakit?->bukti_sakit,
                 'bukti_izin' => $izin?->bukti_izin,

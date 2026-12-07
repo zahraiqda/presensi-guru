@@ -701,14 +701,6 @@
                                     @endif
                                 </td>
                                 <td class="px-6 py-3.5 text-center">
-                                    @php
-                                        $badgeStyles = [
-                                            'Hadir' => 'bg-hijau-muda text-hijau border-hijau/30',
-                                            'Izin' => 'bg-biru-muda text-biru-tua border-biru/30',
-                                            'Sakit' => 'bg-emas-muda text-emas-tua border-emas/30',
-                                        ];
-                                    @endphp
-
                                     @if ($log->status === 'Izin')
                                         <div class="inline-flex flex-col items-center gap-1">
                                             @if ($log->approval_status === 'disetujui')
@@ -732,8 +724,16 @@
                                             @endif
                                         </div>
                                     @else
-                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold border {{ $badgeStyles[$log->status] ?? 'bg-krem text-teks border-garis' }}">
-                                            {{ $log->status }}
+                                        @php
+                                            $badgeStyle = match (true) {
+                                                $log->status === 'Hadir' && ($log->terlambat ?? false) => 'bg-emas-muda text-emas-tua border-emas/30',
+                                                $log->status === 'Hadir' => 'bg-hijau-muda text-hijau border-hijau/30',
+                                                $log->status === 'Sakit' => 'bg-emas-muda text-emas-tua border-emas/30',
+                                                default => 'bg-krem text-teks border-garis',
+                                            };
+                                        @endphp
+                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold border whitespace-nowrap {{ $badgeStyle }}">
+                                            {{ $log->status === 'Hadir' ? (($log->terlambat ?? false) ? 'Hadir (Terlambat)' : 'Hadir (Tepat Waktu)') : $log->status }}
                                         </span>
                                     @endif
 

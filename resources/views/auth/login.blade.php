@@ -522,6 +522,22 @@
       eye.innerHTML = '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle>';
     }
   }
+
+  // Segarkan token keamanan halaman login jika kembali dari cache tombol Back atau tab dibiarkan lama
+  const loginLoadedAt = Date.now();
+  window.addEventListener('pageshow', function (event) {
+    if (event.persisted) {
+      window.location.reload();
+    }
+  });
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible' && (Date.now() - loginLoadedAt) > 60 * 60 * 1000) {
+      const pw = document.getElementById('password');
+      if (!pw || !pw.value) {
+        window.location.reload();
+      }
+    }
+  });
 </script>
 </body>
 </html>

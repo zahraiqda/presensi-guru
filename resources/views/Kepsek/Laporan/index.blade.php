@@ -264,7 +264,8 @@
                     <thead class="bg-biru-muda border-b border-garis text-biru-tua text-xs font-bold uppercase tracking-wider">
                         <tr>
                             <th class="px-6 py-4">Nama Guru & Staf</th>
-                            <th class="px-6 py-4 text-center">Hadir (Masuk)</th>
+                            <th class="px-6 py-4 text-center">Hadir (Tepat Waktu)</th>
+                            <th class="px-6 py-4 text-center">Hadir (Terlambat)</th>
                             <th class="px-6 py-4 text-center">Sakit</th>
                             <th class="px-6 py-4 text-center">Izin</th>
                         </tr>
@@ -282,7 +283,12 @@
                                 </td>
                                 <td class="px-6 py-4 text-center">
                                     <span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-hijau-muda text-hijau font-mono text-xs font-bold border border-hijau/20">
-                                        {{ $r['hadir'] }} kali
+                                        {{ $r['tepat_waktu'] ?? $r['hadir'] }} kali
+                                    </span>
+                                </td>
+                                <td class="px-6 py-4 text-center">
+                                    <span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-emas-muda text-emas-tua font-mono text-xs font-bold border border-emas/20">
+                                        {{ $r['terlambat'] ?? 0 }} kali
                                     </span>
                                 </td>
                                 <td class="px-6 py-4 text-center">
@@ -291,14 +297,14 @@
                                     </span>
                                 </td>
                                 <td class="px-6 py-4 text-center">
-                                    <span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-emas-muda text-teks font-mono text-xs font-bold border border-emas/20">
+                                    <span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-biru-muda text-biru font-mono text-xs font-bold border border-biru/20">
                                         {{ $r['izin'] }} kali
                                     </span>
                                 </td>
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="4" class="px-6 py-10 text-center text-redup text-xs">
+                                <td colspan="5" class="px-6 py-10 text-center text-redup text-xs">
                                     Belum ada data rekapitulasi pada periode ini.
                                 </td>
                             </tr>

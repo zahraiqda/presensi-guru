@@ -225,7 +225,7 @@ class LaporanController extends Controller
                         $jamMasukTerawal = $masuk->waktu;
                     }
 
-                    if ($masuk->waktu > $toleransi) {
+                    if (Carbon::parse($masuk->waktu)->format('H:i:s') > $toleransi) {
                         $jumlahTerlambat++;
                     }
 
@@ -239,8 +239,16 @@ class LaporanController extends Controller
             }
 
             $rataDurasi = count($durasiHarian) > 0 ? array_sum($durasiHarian) / count($durasiHarian) : null;
+            $tepatWaktu = max(0, $hadir - $jumlahTerlambat);
 
-            $rekap->push(['nama' => $guru->nama, 'hadir' => $hadir, 'sakit' => $sakit, 'izin' => $izin]);
+            $rekap->push([
+                'nama' => $guru->nama,
+                'hadir' => $hadir,
+                'tepat_waktu' => $tepatWaktu,
+                'terlambat' => $jumlahTerlambat,
+                'sakit' => $sakit,
+                'izin' => $izin,
+            ]);
 
             if ($jamMasukTerawal) {
                 $palingCepat->push(['nama' => $guru->nama, 'jam' => $jamMasukTerawal]);

@@ -297,11 +297,12 @@
     <table class="table-data">
         <thead>
             <tr>
-                <th style="width: 8%;" class="text-center">No</th>
-                <th style="width: 47%;">Nama Guru & Staf</th>
-                <th style="width: 15%;" class="text-center">Hadir (Masuk)</th>
-                <th style="width: 15%;" class="text-center">Sakit</th>
-                <th style="width: 15%;" class="text-center">Izin</th>
+                <th style="width: 5%;" class="text-center">No</th>
+                <th style="width: 31%;">Nama Guru & Staf</th>
+                <th style="width: 18%;" class="text-center">Hadir (Tepat Waktu)</th>
+                <th style="width: 18%;" class="text-center">Hadir (Terlambat)</th>
+                <th style="width: 14%;" class="text-center">Sakit</th>
+                <th style="width: 14%;" class="text-center">Izin</th>
             </tr>
         </thead>
         <tbody>
@@ -309,13 +310,14 @@
                 <tr>
                     <td class="text-center">{{ $loop->iteration }}</td>
                     <td><strong>{{ $r['nama'] }}</strong></td>
-                    <td class="text-center">{{ $r['hadir'] }} kali</td>
+                    <td class="text-center">{{ $r['tepat_waktu'] ?? $r['hadir'] }} kali</td>
+                    <td class="text-center">{{ $r['terlambat'] ?? 0 }} kali</td>
                     <td class="text-center">{{ $r['sakit'] }} kali</td>
                     <td class="text-center">{{ $r['izin'] }} kali</td>
                 </tr>
             @empty
                 <tr>
-                    <td colspan="5" class="text-center" style="color: #94a3b8; padding: 18px;">
+                    <td colspan="6" class="text-center" style="color: #94a3b8; padding: 18px;">
                         Tidak ada data guru & staf pada periode ini.
                     </td>
                 </tr>

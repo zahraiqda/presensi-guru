@@ -215,9 +215,9 @@
                     <tbody class="divide-y divide-[#efe8d8] bg-white">
                         @forelse ($riwayat as $r)
                             <tr class="hover:bg-[#faf7f0] transition-colors">
-                                <td class="px-5 py-3.5 text-xs text-teks font-medium">{{ $r->tanggal->format('d/m/Y') }}</td>
-                                <td class="px-5 py-3.5 text-xs font-mono font-semibold text-biru">{{ \Illuminate\Support\Carbon::parse($r->waktu)->format('H:i') }} WIB</td>
-                                <td class="px-5 py-3.5">
+                                <td class="px-5 py-3.5 text-xs text-teks font-medium whitespace-nowrap">{{ $r->tanggal->format('d/m/Y') }}</td>
+                                <td class="px-5 py-3.5 text-xs font-mono font-semibold text-biru whitespace-nowrap">{{ \Illuminate\Support\Carbon::parse($r->waktu)->format('H:i') }} WIB</td>
+                                <td class="px-5 py-3.5 whitespace-nowrap">
                                     @php
                                         $isTerlambat = $r->isTerlambat($pengaturan);
                                         $badgeClass = match (true) {
@@ -232,14 +232,14 @@
                                         };
                                     @endphp
                                     <div class="space-y-1">
-                                        <span class="px-2.5 py-1 rounded-full text-xs font-semibold inline-block {{ $badgeClass }}">
+                                        <span class="px-2.5 py-1 rounded-full text-xs font-semibold inline-block whitespace-nowrap {{ $badgeClass }}">
                                             @if ($r->status === 'izin')
                                                 @if ($r->approval_status === 'disetujui')
-                                                    ✓ Izin (Disetujui Kepala Sekolah)
+                                                    ✓ Izin (Disetujui Kepsek)
                                                 @elseif ($r->approval_status === 'ditolak')
-                                                    ✕ Izin (Ditolak Kepala Sekolah)
+                                                    ✕ Izin (Ditolak Kepsek)
                                                 @else
-                                                    ⏳ Izin (Menunggu Persetujuan Kepsek)
+                                                    ⏳ Izin (Menunggu Kepsek)
                                                 @endif
                                             @elseif ($r->status === 'masuk')
                                                 {{ $isTerlambat ? 'Masuk (Terlambat)' : 'Masuk (Tepat Waktu)' }}
@@ -258,34 +258,42 @@
                                         @endif
                                     </div>
                                 </td>
-                                <td class="px-5 py-3.5 text-xs text-redup">
+                                <td class="px-5 py-3.5 text-xs text-redup max-w-sm">
                                     @if ($r->latitude && $r->longitude)
-                                        <span class="bg-krem border border-garis px-2 py-0.5 rounded text-[11px] font-mono">📍 {{ number_format((float)$r->latitude, 4) }}, {{ number_format((float)$r->longitude, 4) }}</span>
+                                        <span class="inline-block bg-krem border border-garis px-2 py-0.5 rounded text-[11px] font-mono whitespace-nowrap">📍 {{ number_format((float)$r->latitude, 4) }}, {{ number_format((float)$r->longitude, 4) }}</span>
                                     @elseif ($r->status === 'sakit' && $r->bukti_sakit)
-                                        <div class="flex items-center gap-2">
-                                            <span class="text-teks font-medium">{{ $r->keterangan }}</span>
+                                        <div class="flex flex-wrap items-center gap-2">
+                                            <span class="text-teks font-medium">{{ \Illuminate\Support\Str::limit($r->keterangan, 45) }}</span>
                                             <a href="{{ asset('storage/' . $r->bukti_sakit) }}" target="_blank"
-                                                class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-merah-muda text-merah border border-merah/30 hover:bg-merah/20 font-semibold text-[11px] transition-colors shadow-2xs">
+                                                class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-merah-muda text-merah border border-merah/30 hover:bg-merah/20 font-semibold text-[11px] transition-colors shadow-2xs shrink-0">
                                                 <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
                                                 <span>Lihat Bukti</span>
                                             </a>
                                         </div>
                                     @elseif ($r->status === 'izin')
-                                        <div class="space-y-1">
-                                            <div class="flex items-center gap-2">
-                                                <span class="text-teks font-medium">{{ $r->keterangan }}</span>
+                                        <div class="space-y-1.5">
+                                            <div class="flex flex-wrap items-center gap-2">
+                                                <span class="text-teks font-medium" title="{{ $r->keterangan }}">{{ \Illuminate\Support\Str::limit($r->keterangan, 45) }}</span>
                                                 @if ($r->bukti_izin)
                                                     <a href="{{ asset('storage/' . $r->bukti_izin) }}" target="_blank"
-                                                        class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emas-muda text-emas-tua border border-emas/30 hover:bg-emas/20 font-semibold text-[11px] transition-colors shadow-2xs">
+                                                        class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emas-muda text-emas-tua border border-emas/30 hover:bg-emas/20 font-semibold text-[11px] transition-colors shadow-2xs shrink-0">
                                                         <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
                                                         <span>Lihat Bukti</span>
                                                     </a>
                                                 @endif
                                             </div>
                                             @if ($r->catatan_kepsek)
-                                                <p class="text-[11px] text-redup italic">
-                                                    <strong>Catatan Kepsek:</strong> {{ $r->catatan_kepsek }}
-                                                </p>
+                                                @php $catatanPanjang = mb_strlen($r->catatan_kepsek) > 55; @endphp
+                                                <div x-data="{ open: false }" class="px-2.5 py-1.5 rounded-lg bg-krem border border-garis text-[11px] text-redup leading-relaxed">
+                                                    <span class="font-semibold text-teks">Catatan Kepsek:</span>
+                                                    <span x-show="!open">{{ $catatanPanjang ? \Illuminate\Support\Str::limit($r->catatan_kepsek, 55) : $r->catatan_kepsek }}</span>
+                                                    @if ($catatanPanjang)
+                                                        <span x-show="open" x-cloak>{{ $r->catatan_kepsek }}</span>
+                                                        <button type="button" @click="open = !open"
+                                                                class="ml-1 font-semibold text-biru hover:underline cursor-pointer"
+                                                                x-text="open ? 'Tutup' : 'Selengkapnya'"></button>
+                                                    @endif
+                                                </div>
                                             @endif
                                         </div>
                                     @else

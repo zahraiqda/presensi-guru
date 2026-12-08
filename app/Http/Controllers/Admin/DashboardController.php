@@ -29,7 +29,7 @@ class DashboardController extends Controller
 
         $ringkasanGuru = Guru::with(['presensi' => function ($query) use ($hariIni) {
             $query->whereDate('tanggal', $hariIni);
-        }])->get()->map(function (Guru $guru) {
+        }])->get()->map(function (Guru $guru) use ($pengaturan) {
             $masuk = $guru->presensi->firstWhere('status', 'masuk');
             $pulang = $guru->presensi->firstWhere('status', 'pulang');
             $sakit = $guru->presensi->firstWhere('status', 'sakit');
@@ -50,6 +50,7 @@ class DashboardController extends Controller
                 'jam_masuk' => $masuk?->waktu,
                 'jam_pulang' => $pulang?->waktu,
                 'status' => $status,
+                'terlambat' => $masuk ? $masuk->isTerlambat($pengaturan) : false,
                 'keterangan' => $sakit?->keterangan ?? $izin?->keterangan,
                 'bukti_sakit' => $sakit?->bukti_sakit,
                 'bukti_izin' => $izin?->bukti_izin,

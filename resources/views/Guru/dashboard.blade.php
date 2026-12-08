@@ -218,16 +218,21 @@
                                 <td class="px-5 py-3.5 text-xs text-teks font-medium">{{ $r->tanggal->format('d/m/Y') }}</td>
                                 <td class="px-5 py-3.5 text-xs font-mono font-semibold text-biru">{{ \Illuminate\Support\Carbon::parse($r->waktu)->format('H:i') }} WIB</td>
                                 <td class="px-5 py-3.5">
+                                    @php
+                                        $isTerlambat = $r->isTerlambat($pengaturan);
+                                        $badgeClass = match (true) {
+                                            $r->status === 'masuk' && ! $isTerlambat => 'bg-hijau-muda text-hijau',
+                                            $r->status === 'masuk' && $isTerlambat => 'bg-emas-muda text-emas-tua',
+                                            $r->status === 'pulang' => 'bg-biru-muda text-biru',
+                                            $r->status === 'sakit' => 'bg-merah-muda text-merah',
+                                            $r->status === 'izin' && $r->approval_status === 'disetujui' => 'bg-hijau-muda text-hijau',
+                                            $r->status === 'izin' && $r->approval_status === 'ditolak' => 'bg-merah-muda text-merah',
+                                            $r->status === 'izin' => 'bg-emas-muda text-emas-tua',
+                                            default => 'bg-krem text-teks',
+                                        };
+                                    @endphp
                                     <div class="space-y-1">
-                                        <span @class([
-                                            'px-2.5 py-1 rounded-full text-xs font-semibold inline-block',
-                                            'bg-hijau-muda text-hijau' => $r->status === 'masuk',
-                                            'bg-biru-muda text-biru' => $r->status === 'pulang',
-                                            'bg-merah-muda text-merah' => $r->status === 'sakit',
-                                            'bg-emas-muda text-emas-tua' => $r->status === 'izin' && (! $r->approval_status || $r->approval_status === 'menunggu'),
-                                            'bg-hijau-muda text-hijau' => $r->status === 'izin' && $r->approval_status === 'disetujui',
-                                            'bg-merah-muda text-merah' => $r->status === 'izin' && $r->approval_status === 'ditolak',
-                                        ])>
+                                        <span class="px-2.5 py-1 rounded-full text-xs font-semibold inline-block {{ $badgeClass }}">
                                             @if ($r->status === 'izin')
                                                 @if ($r->approval_status === 'disetujui')
                                                     ✓ Izin (Disetujui Kepala Sekolah)
@@ -236,6 +241,8 @@
                                                 @else
                                                     ⏳ Izin (Menunggu Persetujuan Kepsek)
                                                 @endif
+                                            @elseif ($r->status === 'masuk')
+                                                {{ $isTerlambat ? 'Masuk (Terlambat)' : 'Masuk (Tepat Waktu)' }}
                                             @else
                                                 {{ ucfirst($r->status) }}
                                             @endif

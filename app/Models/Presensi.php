@@ -83,4 +83,17 @@ class Presensi extends Model
     {
         return $query->whereIn('status', ['masuk', 'pulang']);
     }
+
+    public function isTerlambat(?Pengaturan $pengaturan = null): bool
+    {
+        if ($this->status !== 'masuk' || empty($this->waktu)) {
+            return false;
+        }
+
+        $pengaturan ??= Pengaturan::aktif();
+        $toleransi = \Illuminate\Support\Carbon::parse($pengaturan->jam_masuk_toleransi ?? '07:15:00')->format('H:i:s');
+        $waktu = \Illuminate\Support\Carbon::parse($this->waktu)->format('H:i:s');
+
+        return $waktu > $toleransi;
+    }
 }

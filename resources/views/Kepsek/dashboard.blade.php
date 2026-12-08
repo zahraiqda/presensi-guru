@@ -308,10 +308,10 @@
                                         <template x-if="g.status !== 'Izin'">
                                             <div>
                                                 <span :class="{
-                                                    'bg-hijau-muda text-hijau': g.status === 'Hadir',
-                                                    'bg-emas-muda text-emas-tua': g.status === 'Sakit',
+                                                    'bg-hijau-muda text-hijau': g.status === 'Hadir' && !g.terlambat,
+                                                    'bg-emas-muda text-emas-tua': (g.status === 'Hadir' && g.terlambat) || g.status === 'Sakit',
                                                     'bg-merah-muda text-merah': g.status === 'Belum Presensi'
-                                                }" class="px-2.5 py-1 rounded-full text-xs font-semibold" x-text="g.status"></span>
+                                                }" class="px-2.5 py-1 rounded-full text-xs font-semibold" x-text="g.status === 'Hadir' ? (g.terlambat ? 'Hadir (Terlambat)' : 'Hadir (Tepat Waktu)') : g.status"></span>
                                                 <template x-if="g.keterangan && g.status === 'Sakit'">
                                                     <p class="text-[10px] text-redup mt-0.5 italic" x-text="'(' + g.keterangan + ')'"></p>
                                                 </template>
@@ -354,25 +354,31 @@
 
                 <div class="p-5 space-y-4">
                     @forelse ($presensiHariIni as $p)
+                        @php
+                            $pTerlambat = $p->isTerlambat($pengaturan);
+                            $dotClass = match (true) {
+                                $p->status === 'masuk' && ! $pTerlambat => 'bg-hijau',
+                                $p->status === 'masuk' && $pTerlambat => 'bg-emas',
+                                $p->status === 'pulang' => 'bg-biru',
+                                $p->status === 'sakit' => 'bg-emas',
+                                $p->status === 'izin' && $p->approval_status === 'disetujui' => 'bg-hijau',
+                                $p->status === 'izin' && $p->approval_status === 'ditolak' => 'bg-merah',
+                                default => 'bg-emas',
+                            };
+                            $pillClass = match (true) {
+                                ($p->status === 'masuk' && ! $pTerlambat) || ($p->status === 'izin' && $p->approval_status === 'disetujui') => 'bg-hijau-muda text-hijau',
+                                $p->status === 'pulang' => 'bg-biru-muda text-biru',
+                                $p->status === 'izin' && $p->approval_status === 'ditolak' => 'bg-merah-muda text-merah',
+                                default => 'bg-emas-muda text-emas-tua',
+                            };
+                        @endphp
                         <div class="flex items-start gap-3 text-xs">
-                            <span class="w-2.5 h-2.5 rounded-full mt-1 shrink-0
-                                {{ $p->status === 'masuk' ? 'bg-hijau' : '' }}
-                                {{ $p->status === 'pulang' ? 'bg-biru' : '' }}
-                                {{ $p->status === 'sakit' ? 'bg-emas' : '' }}
-                                {{ $p->status === 'izin' && $p->approval_status === 'disetujui' ? 'bg-hijau' : '' }}
-                                {{ $p->status === 'izin' && $p->approval_status === 'ditolak' ? 'bg-merah' : '' }}
-                                {{ $p->status === 'izin' && $p->approval_status !== 'disetujui' && $p->approval_status !== 'ditolak' ? 'bg-emas' : '' }}"></span>
+                            <span class="w-2.5 h-2.5 rounded-full mt-1 shrink-0 {{ $dotClass }}"></span>
                             <div class="flex-1 min-w-0">
                                 <p class="font-semibold text-teks truncate">{{ $p->guru->nama }}</p>
                                 <p class="text-redup">{{ \Illuminate\Support\Carbon::parse($p->waktu)->format('H:i') }} WIB</p>
                             </div>
-                            <span @class([
-                                'px-2 py-0.5 rounded text-[10px] font-bold uppercase',
-                                'bg-hijau-muda text-hijau' => $p->status === 'masuk' || ($p->status === 'izin' && $p->approval_status === 'disetujui'),
-                                'bg-biru-muda text-biru' => $p->status === 'pulang',
-                                'bg-emas-muda text-emas-tua' => $p->status === 'sakit' || ($p->status === 'izin' && $p->approval_status !== 'disetujui' && $p->approval_status !== 'ditolak'),
-                                'bg-merah-muda text-merah' => $p->status === 'izin' && $p->approval_status === 'ditolak',
-                            ])>
+                            <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase {{ $pillClass }}">
                                 @if ($p->status === 'izin')
                                     @if ($p->approval_status === 'disetujui')
                                         ✓ Disetujui
@@ -381,6 +387,8 @@
                                     @else
                                         ⏳ Menunggu
                                     @endif
+                                @elseif ($p->status === 'masuk')
+                                    {{ $pTerlambat ? 'Masuk (Terlambat)' : 'Masuk (Tepat Waktu)' }}
                                 @else
                                     {{ $p->status }}
                                 @endif

@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Kepsek;
 
 use App\Http\Controllers\Controller;
 use App\Models\Guru;
+use App\Models\Pengaturan;
 use App\Models\Presensi;
 use Illuminate\Http\Request;
 use Illuminate\Pagination\LengthAwarePaginator;
@@ -25,10 +26,11 @@ class LogRiwayatController extends Controller
             ->orderBy('waktu');
 
         $rawLog = $query->get();
+        $pengaturan = Pengaturan::aktif();
 
         $logHarian = $rawLog->groupBy(function ($item) {
             return $item->tanggal->toDateString() . '_' . $item->guru_id;
-        })->map(function ($items) {
+        })->map(function ($items) use ($pengaturan) {
             $pertama = $items->first();
             $guru = $pertama->guru;
             $tanggal = $pertama->tanggal;
@@ -57,6 +59,7 @@ class LogRiwayatController extends Controller
                 'lat_pulang' => $pulang?->latitude,
                 'long_pulang' => $pulang?->longitude,
                 'status' => $statusText,
+                'terlambat' => $masuk ? $masuk->isTerlambat($pengaturan) : false,
                 'keterangan' => $sakit?->keterangan ?? $izin?->keterangan ?? null,
                 'bukti_sakit' => $sakit?->bukti_sakit,
                 'bukti_izin' => $izin?->bukti_izin,

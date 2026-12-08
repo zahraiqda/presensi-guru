@@ -165,8 +165,16 @@
                                             @endif
                                         </div>
                                     @else
-                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold border {{ $badgeStyles[$l->status] ?? 'bg-krem text-teks border-garis' }}">
-                                            {{ $l->status }}
+                                        @php
+                                            $badgeStyle = match (true) {
+                                                $l->status === 'Hadir' && ($l->terlambat ?? false) => 'bg-emas-muda text-emas-tua border-emas/30',
+                                                $l->status === 'Hadir' => 'bg-hijau-muda text-hijau border-hijau/30',
+                                                $l->status === 'Sakit' => 'bg-emas-muda text-emas-tua border-emas/30',
+                                                default => 'bg-krem text-teks border-garis',
+                                            };
+                                        @endphp
+                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold border {{ $badgeStyle }}">
+                                            {{ $l->status === 'Hadir' ? (($l->terlambat ?? false) ? 'Hadir (Terlambat)' : 'Hadir (Tepat Waktu)') : $l->status }}
                                         </span>
                                     @endif
 

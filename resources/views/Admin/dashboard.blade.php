@@ -55,7 +55,7 @@
                     </div>
 
                     <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white leading-tight">
-                        Selamat Datang, {{ Auth::user()->nama }} 👋
+                        Selamat Datang, {{ Auth::user()->nama }}
                     </h1>
                     <p class="text-sm sm:text-base text-[#cdd5ea] max-w-2xl leading-relaxed">
                         Pantau kedisiplinan dan rekap kehadiran dewan guru & staf SMK Islam Al-Amanah Salem secara langsung hari ini.
@@ -197,8 +197,10 @@
         <div class="bg-white rounded-xl p-5 sm:p-6 border border-garis shadow-xs space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                 <div class="flex items-center gap-2.5">
-                    <div class="w-8 h-8 rounded-lg bg-biru text-white flex items-center justify-center text-xs font-bold">
-                        📊
+                    <div class="w-8 h-8 rounded-lg bg-biru text-white flex items-center justify-center">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                        </svg>
                     </div>
                     <div>
                         <h3 class="text-sm font-bold text-biru-tua">Tingkat Kehadiran Harian</h3>
@@ -232,14 +234,17 @@
                     <span class="w-2 h-2 rounded-full bg-biru"></span>
                     Standar Presensi:
                 </span>
-                <span class="bg-biru-muda border border-[#cbd7ee] text-biru-tua font-semibold px-3 py-1 rounded-md flex items-center gap-1">
-                    <span>📍</span> Geofence Radius {{ $pengaturan->radius ?? 60 }}m
+                <span class="bg-biru-muda border border-[#cbd7ee] text-biru-tua font-semibold px-3 py-1 rounded-md inline-flex items-center gap-1.5">
+                    <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                    Geofence Radius {{ $pengaturan->radius ?? 60 }}m
                 </span>
-                <span class="bg-emas-muda border border-[#ecd9a0] text-[#7a560a] font-semibold px-3 py-1 rounded-md flex items-center gap-1">
-                    <span>⏰</span> Toleransi Masuk s/d {{ \Illuminate\Support\Carbon::parse($pengaturan->jam_masuk_toleransi)->format('H:i') }} WIB
+                <span class="bg-emas-muda border border-[#ecd9a0] text-[#7a560a] font-semibold px-3 py-1 rounded-md inline-flex items-center gap-1.5">
+                    <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    Toleransi Masuk s/d {{ \Illuminate\Support\Carbon::parse($pengaturan->jam_masuk_toleransi)->format('H:i') }} WIB
                 </span>
-                <span class="bg-[#fdfcf9] border border-garis text-teks font-semibold px-3 py-1 rounded-md flex items-center gap-1">
-                    <span>🚪</span> Jam Pulang Minimal {{ \Illuminate\Support\Carbon::parse($pengaturan->jam_pulang_minimal)->format('H:i') }} WIB
+                <span class="bg-[#fdfcf9] border border-garis text-teks font-semibold px-3 py-1 rounded-md inline-flex items-center gap-1.5">
+                    <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+                    Jam Pulang Minimal {{ \Illuminate\Support\Carbon::parse($pengaturan->jam_pulang_minimal)->format('H:i') }} WIB
                 </span>
             </div>
         </div>
@@ -254,8 +259,10 @@
                 <div class="p-5 border-b border-garis space-y-4">
                     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                         <div class="flex items-center gap-2.5">
-                            <div class="w-8 h-8 rounded-lg bg-biru-muda text-biru flex items-center justify-center text-xs font-bold">
-                                📋
+                            <div class="w-8 h-8 rounded-lg bg-biru-muda text-biru flex items-center justify-center">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/>
+                                </svg>
                             </div>
                             <div>
                                 <h3 class="text-base font-bold text-biru-tua">Ringkasan Kehadiran Guru & Staf Hari Ini</h3>
@@ -399,18 +406,21 @@
                                             <div class="inline-flex flex-col items-center gap-1">
                                                 <template x-if="g.approval_status === 'disetujui'">
                                                     <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold border bg-hijau-muda text-hijau border-hijau/30">
-                                                        ✓ Izin (Disetujui Kepala Sekolah)
+                                                        <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                                                        Izin (Disetujui Kepala Sekolah)
                                                     </span>
                                                 </template>
                                                 <template x-if="g.approval_status === 'ditolak'">
                                                     <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold border bg-merah-muda text-merah border-merah/30">
-                                                        ✕ Izin (Ditolak Kepala Sekolah)
+                                                        <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/></svg>
+                                                        Izin (Ditolak Kepala Sekolah)
                                                     </span>
                                                 </template>
                                                 <template x-if="!g.approval_status || g.approval_status === 'menunggu'">
                                                     <div class="inline-flex flex-col items-center gap-0.5">
                                                         <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold border bg-emas-muda text-emas-tua border-emas/30">
-                                                            ⏳ Izin (Menunggu Persetujuan)
+                                                            <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                                            Izin (Menunggu Persetujuan)
                                                         </span>
                                                         <template x-if="g.token_izin">
                                                             <a :href="'/izin/persetujuan/' + g.token_izin" target="_blank"
@@ -553,11 +563,11 @@
                                     <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider {{ $pillClass }}">
                                         @if ($p->status === 'izin')
                                             @if ($p->approval_status === 'disetujui')
-                                                ✓ Izin Disetujui
+                                                Izin Disetujui
                                             @elseif ($p->approval_status === 'ditolak')
-                                                ✕ Izin Ditolak
+                                                Izin Ditolak
                                             @else
-                                                ⏳ Izin Menunggu
+                                                Izin Menunggu
                                             @endif
                                         @elseif ($p->status === 'masuk')
                                             {{ $pTerlambat ? 'Masuk (Terlambat)' : 'Masuk (Tepat Waktu)' }}
@@ -573,8 +583,10 @@
                         </div>
                     @empty
                         <div class="py-12 text-center text-redup space-y-2">
-                            <div class="w-12 h-12 rounded-full bg-krem text-redup flex items-center justify-center mx-auto text-xl">
-                                🕒
+                            <div class="w-12 h-12 rounded-full bg-krem text-redup flex items-center justify-center mx-auto">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
                             </div>
                             <p class="text-sm font-semibold text-teks">Belum Ada Presensi Hari Ini</p>
                             <p class="text-xs text-redup max-w-xs mx-auto">Aktivitas kehadiran guru yang masuk atau pulang akan muncul di feed ini secara otomatis.</p>

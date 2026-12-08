@@ -31,8 +31,8 @@
         <!-- Alert Notifikasi Status Proses -->
         @if (session('status_proses'))
             <div class="p-4 rounded-2xl bg-white border border-hijau/40 shadow-xs flex items-center gap-3">
-                <div class="w-9 h-9 rounded-xl bg-hijau-muda text-hijau flex items-center justify-center text-lg font-bold shrink-0">
-                    ✓
+                <div class="w-9 h-9 rounded-xl bg-hijau-muda text-hijau flex items-center justify-center shrink-0">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
                 </div>
                 <div class="text-xs sm:text-sm font-semibold text-[#1f4e30]">
                     {{ session('status_proses') }}
@@ -107,7 +107,8 @@
                                 </a>
                                 <a href="{{ asset('storage/' . $presensi->bukti_izin) }}" target="_blank"
                                    class="inline-flex items-center gap-1.5 text-xs font-semibold text-biru hover:text-biru-tua underline">
-                                    <span>🔍 Buka Foto Ukuran Penuh</span>
+                                    <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                                    <span>Buka Foto Ukuran Penuh</span>
                                 </a>
                             </div>
                         @else
@@ -130,8 +131,9 @@
                 <div class="pt-2 border-t border-garis">
                     @if ($presensi->approval_status === 'disetujui')
                         <div class="p-4 rounded-2xl bg-hijau-muda border border-hijau/30 text-hijau space-y-1.5 text-center">
-                            <span class="inline-flex items-center gap-1 text-sm font-extrabold uppercase tracking-wide">
-                                <span>✅</span> Disetujui oleh Kepala Sekolah
+                            <span class="inline-flex items-center gap-1.5 text-sm font-extrabold uppercase tracking-wide">
+                                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                                <span>Disetujui oleh Kepala Sekolah</span>
                             </span>
                             @if ($presensi->approved_at)
                                 <p class="text-xs text-[#205534]">
@@ -146,8 +148,9 @@
                         </div>
                     @elseif ($presensi->approval_status === 'ditolak')
                         <div class="p-4 rounded-2xl bg-merah-muda border border-merah/30 text-merah space-y-1.5 text-center">
-                            <span class="inline-flex items-center gap-1 text-sm font-extrabold uppercase tracking-wide">
-                                <span>❌</span> Permohonan Izin Ditolak
+                            <span class="inline-flex items-center gap-1.5 text-sm font-extrabold uppercase tracking-wide">
+                                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/></svg>
+                                <span>Permohonan Izin Ditolak</span>
                             </span>
                             @if ($presensi->approved_at)
                                 <p class="text-xs text-[#70211a]">
@@ -162,7 +165,9 @@
                         </div>
                     @else
                         <div class="p-3.5 rounded-2xl bg-emas-muda border border-emas/40 text-teks flex items-center gap-3">
-                            <span class="text-xl">⏳</span>
+                            <div class="w-8 h-8 rounded-xl bg-emas/20 text-emas-tua flex items-center justify-center shrink-0">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            </div>
                             <div class="text-xs leading-relaxed">
                                 <strong class="text-biru-tua block font-bold">Status: Menunggu Persetujuan</strong>
                                 Silakan tinjau alasan di atas, lalu tentukan persetujuan Anda melalui formulir di bawah.
@@ -194,13 +199,13 @@
                         <div class="grid grid-cols-2 gap-3 pt-1">
                             <button type="submit" onclick="document.getElementById('aksiInput').value='tolak'"
                                 class="w-full py-3 px-4 bg-white text-merah border-2 border-merah/30 hover:bg-merah hover:text-white hover:border-merah text-xs sm:text-sm font-bold rounded-2xl shadow-xs transition-all flex items-center justify-center gap-1.5 cursor-pointer">
-                                <span>❌</span>
+                                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/></svg>
                                 <span>Tolak Izin</span>
                             </button>
 
                             <button type="submit" onclick="document.getElementById('aksiInput').value='setujui'"
                                 class="w-full py-3 px-4 bg-hijau hover:bg-[#25633e] text-white text-xs sm:text-sm font-bold rounded-2xl shadow-sm hover:shadow transition-all flex items-center justify-center gap-1.5 cursor-pointer">
-                                <span>✅</span>
+                                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
                                 <span>Setujui Izin</span>
                             </button>
                         </div>

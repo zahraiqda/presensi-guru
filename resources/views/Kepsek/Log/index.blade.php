@@ -31,8 +31,8 @@
         <!-- Filter Card -->
         <div class="bg-white rounded-2xl border border-garis shadow-xs p-5 sm:p-6">
             <div class="flex items-center gap-2.5 mb-4 text-teks font-bold text-sm">
-                <div class="w-8 h-8 rounded-xl bg-biru-muda text-biru-tua flex items-center justify-center text-sm font-bold border border-biru/20">
-                    🔍
+                <div class="w-8 h-8 rounded-xl bg-biru-muda text-biru-tua flex items-center justify-center border border-biru/20">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
                 </div>
                 <div>
                     <h3 class="leading-tight text-biru-tua">Pencarian & Filter Riwayat</h3>
@@ -117,8 +117,8 @@
                                             @if ($l->lat_masuk && $l->long_masuk)
                                                 <a href="https://maps.google.com/?q={{ $l->lat_masuk }},{{ $l->long_masuk }}" target="_blank"
                                                    title="GPS Masuk: {{ number_format((float)$l->lat_masuk, 5) }}, {{ number_format((float)$l->long_masuk, 5) }}"
-                                                   class="hover:opacity-75 transition-opacity" onclick="event.stopPropagation()">
-                                                    📍
+                                                   class="hover:opacity-75 transition-opacity inline-flex items-center" onclick="event.stopPropagation()">
+                                                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
                                                 </a>
                                             @endif
                                         </span>
@@ -133,8 +133,8 @@
                                             @if ($l->lat_pulang && $l->long_pulang)
                                                 <a href="https://maps.google.com/?q={{ $l->lat_pulang }},{{ $l->long_pulang }}" target="_blank"
                                                    title="GPS Pulang: {{ number_format((float)$l->lat_pulang, 5) }}, {{ number_format((float)$l->long_pulang, 5) }}"
-                                                   class="hover:opacity-75 transition-opacity" onclick="event.stopPropagation()">
-                                                    📍
+                                                   class="hover:opacity-75 transition-opacity inline-flex items-center" onclick="event.stopPropagation()">
+                                                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
                                                 </a>
                                             @endif
                                         </span>
@@ -154,15 +154,18 @@
                                         <div class="inline-flex flex-col items-center gap-1">
                                             @if ($l->approval_status === 'disetujui')
                                                 <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold border bg-hijau-muda text-hijau border-hijau/30">
-                                                    ✓ Izin (Disetujui Kepala Sekolah)
+                                                    <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                                                    Izin (Disetujui Kepala Sekolah)
                                                 </span>
                                             @elseif ($l->approval_status === 'ditolak')
                                                 <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold border bg-merah-muda text-merah border-merah/30">
-                                                    ✕ Izin (Ditolak Kepala Sekolah)
+                                                    <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/></svg>
+                                                    Izin (Ditolak Kepala Sekolah)
                                                 </span>
                                             @else
                                                 <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold border bg-emas-muda text-emas-tua border-emas/30">
-                                                    ⏳ Izin (Menunggu Persetujuan)
+                                                    <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                                    Izin (Menunggu Persetujuan)
                                                 </span>
                                                 @if ($l->token_izin)
                                                     <a href="{{ route('izin.approval', ['token' => $l->token_izin]) }}" target="_blank"

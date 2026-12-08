@@ -2,15 +2,15 @@
     <div x-data="dashboardGuru()" x-init="init()" class="space-y-6">
 
         @if (session('status'))
-            <div class="bg-hijau-muda border border-hijau text-hijau text-sm rounded-xl p-4 flex items-center gap-2">
-                <span class="text-base">✅</span>
+            <div class="bg-hijau-muda border border-hijau text-hijau text-sm rounded-xl p-4 flex items-center gap-2.5">
+                <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                 <span>{{ session('status') }}</span>
             </div>
         @endif
 
         @if (session('error'))
-            <div class="bg-merah-muda border border-merah text-merah text-sm rounded-xl p-4 flex items-center gap-2">
-                <span class="text-base">⚠️</span>
+            <div class="bg-merah-muda border border-merah text-merah text-sm rounded-xl p-4 flex items-center gap-2.5">
+                <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
                 <span>{{ session('error') }}</span>
             </div>
         @endif
@@ -68,11 +68,11 @@
             <!-- Informasi Jam Operasional Sekolah -->
             <div class="bg-biru-tua/90 border border-emas/30 rounded-xl mt-3 p-3 text-xs text-[#cdd5ea] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
                 <div class="flex items-center gap-1.5">
-                    <span class="text-sm">⏰</span>
+                    <svg class="w-4 h-4 shrink-0 text-emas-terang" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                     <span><strong>Jam Masuk:</strong> {{ \Illuminate\Support\Carbon::parse($pengaturan->jam_masuk_mulai ?? '06:00:00')->format('H:i') }} - {{ \Illuminate\Support\Carbon::parse($pengaturan->jam_masuk_selesai ?? '12:00:00')->format('H:i') }} WIB (Toleransi: <span class="text-emas-terang font-semibold">{{ \Illuminate\Support\Carbon::parse($pengaturan->jam_masuk_toleransi)->format('H:i') }}</span>)</span>
                 </div>
                 <div class="flex items-center gap-1.5">
-                    <span class="text-sm">🚪</span>
+                    <svg class="w-4 h-4 shrink-0 text-emas-terang" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
                     <span><strong>Jam Pulang:</strong> {{ \Illuminate\Support\Carbon::parse($pengaturan->jam_pulang_minimal)->format('H:i') }} - {{ \Illuminate\Support\Carbon::parse($pengaturan->jam_pulang_selesai ?? '19:00:00')->format('H:i') }} WIB</span>
                 </div>
             </div>
@@ -96,8 +96,10 @@
             <!-- Card Validasi Geofencing & Jarak Real-Time -->
             <div class="bg-white rounded-xl mt-3 p-4 text-teks border border-garis shadow-xs">
                 <div class="flex items-center justify-between mb-2">
-                    <div class="flex items-center gap-2">
-                        <span class="text-lg">📍</span>
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-8 h-8 rounded-lg bg-biru-muda text-biru flex items-center justify-center shrink-0">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                        </div>
                         <div>
                             <p class="text-xs font-bold text-teks">
                                 Geofence Presensi (Maksimal {{ $pengaturan->radius }} Meter)
@@ -125,7 +127,7 @@
 
                 <!-- Status 2: GPS Ditolak / Tidak Aktif -->
                 <div x-show="statusKoordinat === 'ditolak'" x-cloak class="flex items-center gap-2 text-xs text-merah bg-merah-muda p-2.5 rounded-md border border-[#f8b4b0]">
-                    <span class="text-base shrink-0">⚠️</span>
+                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
                     <span>Izin lokasi (GPS) tidak aktif. Mohon izinkan akses lokasi pada browser untuk dapat melakukan presensi.</span>
                 </div>
 
@@ -134,7 +136,12 @@
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between p-2.5 rounded-md text-xs font-medium gap-2"
                          :class="statusJarak === 'dalam' ? 'bg-hijau-muda text-hijau border border-hijau/30' : 'bg-merah-muda text-merah border border-merah/30'">
                         <div class="flex items-center gap-2">
-                            <span class="text-base" x-text="statusJarak === 'dalam' ? '✅' : '🚫'"></span>
+                            <template x-if="statusJarak === 'dalam'">
+                                <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            </template>
+                            <template x-if="statusJarak !== 'dalam'">
+                                <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636"/></svg>
+                            </template>
                             <div>
                                 <span class="font-bold text-sm" x-text="'Jarak Anda: ' + jarakSekarang + ' meter'"></span>
                                 <span class="text-[11px] block sm:inline sm:ml-1"
@@ -162,7 +169,7 @@
             <button @click="submitPresensi('{{ route('guru.presensi.masuk') }}', 'masuk')"
                 class="bg-hijau hover:bg-[#25633e] text-white rounded-xl p-5 flex flex-col items-center gap-1.5 disabled:opacity-50 transition relative overflow-hidden shadow-xs cursor-pointer"
                 :disabled="loading">
-                <span class="text-2xl">➡️</span>
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"/></svg>
                 <span class="font-bold text-sm">Absen Masuk</span>
                 <div class="flex flex-wrap gap-1 justify-center">
                     <span class="text-[10px] text-white bg-black/15 px-2 py-0.5 rounded-full font-medium">Maks. {{ $pengaturan->radius }}m</span>
@@ -173,7 +180,7 @@
             <button @click="submitPresensi('{{ route('guru.presensi.pulang') }}', 'pulang')"
                 class="bg-biru hover:bg-biru-tua text-white rounded-xl p-5 flex flex-col items-center gap-1.5 disabled:opacity-50 transition relative overflow-hidden shadow-xs cursor-pointer"
                 :disabled="loading">
-                <span class="text-2xl">⬅️</span>
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
                 <span class="font-bold text-sm">Absen Pulang</span>
                 <div class="flex flex-wrap gap-1 justify-center">
                     <span class="text-[10px] text-white bg-black/15 px-2 py-0.5 rounded-full">Maks. {{ $pengaturan->radius }}m</span>
@@ -183,14 +190,14 @@
 
             <button @click="modalStatus = 'sakit'"
                 class="bg-merah hover:bg-[#992f26] text-white rounded-xl p-5 flex flex-col items-center gap-1.5 transition shadow-xs cursor-pointer">
-                <span class="text-2xl">🌡️</span>
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
                 <span class="font-bold text-sm">Sakit</span>
                 <span class="text-[10px] text-white bg-black/15 px-2 py-0.5 rounded-full">Keterangan</span>
             </button>
 
             <button @click="modalStatus = 'izin'"
                 class="bg-emas hover:bg-emas-tua text-white rounded-xl p-5 flex flex-col items-center gap-1.5 transition shadow-xs cursor-pointer">
-                <span class="text-2xl">📅</span>
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
                 <span class="font-bold text-sm">Izin</span>
                 <span class="text-[10px] text-white bg-black/15 px-2 py-0.5 rounded-full">Keterangan</span>
             </button>
@@ -232,14 +239,17 @@
                                         };
                                     @endphp
                                     <div class="space-y-1">
-                                        <span class="px-2.5 py-1 rounded-full text-xs font-semibold inline-block whitespace-nowrap {{ $badgeClass }}">
+                                        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold whitespace-nowrap {{ $badgeClass }}">
                                             @if ($r->status === 'izin')
                                                 @if ($r->approval_status === 'disetujui')
-                                                    ✓ Izin (Disetujui Kepsek)
+                                                    <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                                                    Izin (Disetujui Kepsek)
                                                 @elseif ($r->approval_status === 'ditolak')
-                                                    ✕ Izin (Ditolak Kepsek)
+                                                    <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/></svg>
+                                                    Izin (Ditolak Kepsek)
                                                 @else
-                                                    ⏳ Izin (Menunggu Kepsek)
+                                                    <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                                    Izin (Menunggu Kepsek)
                                                 @endif
                                             @elseif ($r->status === 'masuk')
                                                 {{ $isTerlambat ? 'Masuk (Terlambat)' : 'Masuk (Tepat Waktu)' }}
@@ -251,8 +261,9 @@
                                         @if ($r->status === 'izin' && $r->approval_status === 'menunggu' && $r->wa_link)
                                             <div>
                                                 <a href="{{ $r->wa_link }}" target="_blank"
-                                                   class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#25D366] text-white hover:bg-[#1faa53] shadow-2xs transition">
-                                                    <span>💬 Kirim WA</span>
+                                                   class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#25D366] text-white hover:bg-[#1faa53] shadow-2xs transition">
+                                                    <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+                                                    <span>Kirim WA</span>
                                                 </a>
                                             </div>
                                         @endif
@@ -260,7 +271,10 @@
                                 </td>
                                 <td class="px-5 py-3.5 text-xs text-redup max-w-sm">
                                     @if ($r->latitude && $r->longitude)
-                                        <span class="inline-block bg-krem border border-garis px-2 py-0.5 rounded text-[11px] font-mono whitespace-nowrap">📍 {{ number_format((float)$r->latitude, 4) }}, {{ number_format((float)$r->longitude, 4) }}</span>
+                                        <span class="inline-flex items-center gap-1 bg-krem border border-garis px-2 py-0.5 rounded text-[11px] font-mono whitespace-nowrap">
+                                            <svg class="w-3 h-3 text-merah shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                                            {{ number_format((float)$r->latitude, 4) }}, {{ number_format((float)$r->longitude, 4) }}
+                                        </span>
                                     @elseif ($r->status === 'sakit' && $r->bukti_sakit)
                                         <div class="flex flex-wrap items-center gap-2">
                                             <span class="text-teks font-medium">{{ \Illuminate\Support\Str::limit($r->keterangan, 45) }}</span>
@@ -355,7 +369,9 @@
             <div class="bg-white rounded-2xl border border-garis shadow-2xl w-full max-w-md overflow-hidden" @click.outside="modalStatus = null">
                 <div class="bg-biru text-white p-4 border-b-2 border-emas flex items-center justify-between">
                     <h3 class="font-bold text-sm text-white" x-text="modalStatus === 'sakit' ? 'Formulir Keterangan Sakit' : 'Formulir Pengajuan Izin'"></h3>
-                    <button type="button" @click="modalStatus = null" class="text-[#cdd5ea] hover:text-white">✕</button>
+                    <button type="button" @click="modalStatus = null" class="text-[#cdd5ea] hover:text-white cursor-pointer" aria-label="Tutup">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                    </button>
                 </div>
                 <form method="POST" :action="modalStatus === 'sakit' ? '{{ route('guru.presensi.sakit') }}' : '{{ route('guru.presensi.izin') }}'"
                       enctype="multipart/form-data" class="p-5 space-y-4"
@@ -383,8 +399,8 @@
                         <div class="border-2 border-dashed border-garis hover:border-biru rounded-xl p-4 text-center bg-[#fdfcf9] transition-all relative">
                             <template x-if="!filePreview">
                                 <div class="space-y-2 py-2">
-                                    <div class="w-10 h-10 rounded-xl bg-biru-muda text-biru mx-auto flex items-center justify-center text-xl">
-                                        📄
+                                    <div class="w-10 h-10 rounded-xl bg-biru-muda text-biru mx-auto flex items-center justify-center">
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
                                     </div>
                                     <div>
                                         <p class="text-xs font-semibold text-biru-tua"
@@ -400,8 +416,9 @@
                                         <img :src="filePreview" alt="Preview Bukti" class="max-h-48 rounded-xl border border-garis shadow-xs mx-auto object-contain">
                                     </template>
                                     <template x-if="filePreview === 'pdf'">
-                                        <div class="p-4 bg-biru-muda rounded-xl border border-biru/20 text-biru-tua font-bold text-xs">
-                                            📄 Dokumen PDF Terlampir
+                                        <div class="p-4 bg-biru-muda rounded-xl border border-biru/20 text-biru-tua font-bold text-xs inline-flex items-center gap-1.5">
+                                            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+                                            <span>Dokumen PDF Terlampir</span>
                                         </div>
                                     </template>
                                     <p class="text-xs font-medium text-teks mt-2 truncate max-w-xs mx-auto" x-text="fileName"></p>
@@ -444,7 +461,7 @@
 
                     <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-3 border-t border-garis">
                         <p x-show="modalStatus === 'izin'" class="text-[11px] text-redup text-left">
-                            📲 Anda akan langsung diarahkan ke chat WhatsApp Kepala Sekolah dengan draf pesan otomatis.
+                            Anda akan langsung diarahkan ke chat WhatsApp Kepala Sekolah dengan draf pesan otomatis.
                         </p>
                         <div class="flex items-center justify-end gap-2 w-full sm:w-auto shrink-0">
                             <button type="button" @click="modalStatus = null; filePreview = null; fileName = ''"
@@ -475,12 +492,14 @@
             <div class="bg-white rounded-2xl border border-garis shadow-2xl w-full max-w-md overflow-hidden animate-in fade-in zoom-in-95 duration-200" @click.outside="tutupModalEdit()">
                 <div class="bg-biru text-white p-4 border-b-2 border-emas flex items-center justify-between">
                     <div class="flex items-center gap-2">
-                        <span class="text-base">✏️</span>
+                        <svg class="w-4 h-4 text-emas-terang shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
                         <h3 class="font-bold text-sm text-white">
                             Edit Presensi: <span class="text-emas-terang" x-text="modalEdit?.status"></span>
                         </h3>
                     </div>
-                    <button type="button" @click="tutupModalEdit()" class="text-[#cdd5ea] hover:text-white">✕</button>
+                    <button type="button" @click="tutupModalEdit()" class="text-[#cdd5ea] hover:text-white cursor-pointer" aria-label="Tutup">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                    </button>
                 </div>
 
                 <form method="POST" :action="modalEdit?.update_url"
@@ -523,7 +542,10 @@
                             <!-- Preview file saat ini jika ada -->
                             <template x-if="modalEdit.file_url">
                                 <div class="p-2.5 rounded-xl bg-biru-muda border border-biru/20 flex items-center justify-between text-xs">
-                                    <span class="text-biru-tua font-medium">📄 Berkas lampiran saat ini sudah ada</span>
+                                    <span class="text-biru-tua font-medium inline-flex items-center gap-1.5">
+                                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                                        <span>Berkas lampiran saat ini sudah ada</span>
+                                    </span>
                                     <a :href="modalEdit.file_url" target="_blank" class="text-biru hover:underline font-bold text-[11px]">
                                         Lihat Berkas →
                                     </a>
@@ -544,8 +566,9 @@
                                             <img :src="editFilePreview" alt="Preview Baru" class="max-h-32 rounded-lg border border-garis shadow-xs mx-auto object-contain">
                                         </template>
                                         <template x-if="editFilePreview === 'pdf'">
-                                            <div class="p-3 bg-biru-muda rounded-lg border border-biru/20 text-biru-tua font-bold text-xs">
-                                                📄 Berkas PDF Baru Terpilih
+                                            <div class="p-3 bg-biru-muda rounded-lg border border-biru/20 text-biru-tua font-bold text-xs inline-flex items-center gap-1.5">
+                                                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+                                                <span>Berkas PDF Baru Terpilih</span>
                                             </div>
                                         </template>
                                         <p class="text-xs font-medium text-teks mt-1 truncate max-w-xs mx-auto" x-text="editFileName"></p>

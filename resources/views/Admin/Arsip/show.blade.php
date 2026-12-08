@@ -28,7 +28,10 @@
                         {{ $arsip->nama_label }}
                     </h1>
                     <p class="text-xs sm:text-sm text-slate-200 flex items-center gap-2">
-                        <span>📅 Periode: <strong>{{ $arsip->periode_teks }}</strong></span>
+                        <span class="inline-flex items-center gap-1.5">
+                            <svg class="w-4 h-4 text-emas-terang shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                            <span>Periode: <strong>{{ $arsip->periode_teks }}</strong></span>
+                        </span>
                         @if ($arsip->keterangan)
                             <span class="text-slate-300">| "{{ $arsip->keterangan }}"</span>
                         @endif
@@ -61,8 +64,8 @@
         <!-- Session Status Alert -->
         @if (session('status'))
             <div class="flex items-center gap-3 p-4 rounded-2xl bg-biru-muda border border-biru/20 text-biru-tua text-sm shadow-xs">
-                <div class="w-8 h-8 rounded-xl bg-biru text-emas-terang flex items-center justify-center shrink-0 text-sm font-bold shadow-xs">
-                    ✓
+                <div class="w-8 h-8 rounded-xl bg-biru text-emas-terang flex items-center justify-center shrink-0 shadow-xs">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
                 </div>
                 <div class="flex-1 font-medium">
                     {{ session('status') }}
@@ -108,8 +111,8 @@
             <button type="button" @click="openRekap = !openRekap"
                 class="w-full p-4 sm:p-5 flex items-center justify-between hover:bg-krem/40 transition-colors text-left">
                 <div class="flex items-center gap-3">
-                    <div class="w-8 h-8 rounded-xl bg-biru-muda text-biru flex items-center justify-center font-bold text-sm">
-                        👥
+                    <div class="w-8 h-8 rounded-xl bg-biru-muda text-biru flex items-center justify-center">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
                     </div>
                     <div>
                         <h4 class="font-bold text-sm text-teks">Ringkasan Kehadiran Guru & Staf</h4>
@@ -184,9 +187,9 @@
                         </button>
                         @if ($q || $status || $mulai || $sampai)
                             <a href="{{ route($isAdmin ? 'admin.arsip.show' : 'kepsek.arsip.show', $arsip->id) }}"
-                                class="px-2.5 py-2 text-xs text-redup hover:text-merah rounded-xl border border-garis transition-colors shrink-0"
+                                class="px-2.5 py-2 text-xs text-redup hover:text-merah rounded-xl border border-garis transition-colors shrink-0 inline-flex items-center"
                                 title="Reset Filter">
-                                ✕
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
                             </a>
                         @endif
                     </div>
@@ -205,7 +208,9 @@
 
             @if ($presensiList->isEmpty())
                 <div class="p-12 text-center text-redup text-xs space-y-2">
-                    <p class="text-2xl">📋</p>
+                    <div class="w-11 h-11 rounded-2xl bg-krem text-redup flex items-center justify-center mx-auto border border-garis">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+                    </div>
                     <p class="font-medium text-teks">Tidak ada catatan presensi yang cocok dengan filter pencarian.</p>
                 </div>
             @else
@@ -242,19 +247,23 @@
                                     <td class="py-3 px-4 whitespace-nowrap">
                                         @if ($item->status === 'masuk')
                                             <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
-                                                <span>✓</span> Masuk
+                                                <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                                                Masuk
                                             </span>
                                         @elseif ($item->status === 'pulang')
                                             <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold bg-blue-50 text-blue-700 border border-blue-200">
-                                                <span>🚪</span> Pulang
+                                                <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+                                                Pulang
                                             </span>
                                         @elseif ($item->status === 'sakit')
                                             <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold bg-purple-50 text-purple-700 border border-purple-200">
-                                                <span>🏥</span> Sakit
+                                                <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+                                                Sakit
                                             </span>
                                         @elseif ($item->status === 'izin')
                                             <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200">
-                                                <span>📝</span> Izin
+                                                <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                                                Izin
                                             </span>
                                         @endif
                                     </td>
@@ -269,7 +278,8 @@
                                                     <button type="button"
                                                         @click="previewFoto = '{{ $item->bukti_sakit_url }}'; previewJudul = 'Bukti Surat Dokter - {{ addslashes($item->nama_guru) }}'"
                                                         class="inline-flex items-center gap-1 text-[11px] font-semibold text-purple-700 hover:text-purple-900 underline">
-                                                        <span>📷</span> Lihat Bukti Sakit
+                                                        <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                                                        <span>Lihat Bukti Sakit</span>
                                                     </button>
                                                 @endif
 
@@ -277,7 +287,8 @@
                                                     <button type="button"
                                                         @click="previewFoto = '{{ $item->bukti_izin_url }}'; previewJudul = 'Bukti Surat Izin - {{ addslashes($item->nama_guru) }}'"
                                                         class="inline-flex items-center gap-1 text-[11px] font-semibold text-amber-700 hover:text-amber-900 underline">
-                                                        <span>📄</span> Lihat Bukti Izin
+                                                        <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                                                        <span>Lihat Bukti Izin</span>
                                                     </button>
                                                 @endif
 
@@ -328,8 +339,8 @@
                             </div>
                         </div>
                         <button type="button" @click="modalRestore = false"
-                            class="absolute top-5 right-5 text-white/80 hover:text-white transition-colors text-lg">
-                            ✕
+                            class="absolute top-5 right-5 text-white/80 hover:text-white transition-colors cursor-pointer" aria-label="Tutup">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
                         </button>
                     </div>
 
@@ -337,7 +348,8 @@
                         @csrf
                         <div class="p-4 bg-emerald-50 border border-emerald-200 rounded-2xl text-xs text-emerald-900 space-y-2 leading-relaxed">
                             <p class="font-bold flex items-center gap-1.5 text-emerald-950">
-                                <span>⚠️</span> Konfirmasi Pemulihan Data
+                                <svg class="w-4 h-4 shrink-0 text-emerald-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+                                <span>Konfirmasi Pemulihan Data</span>
                             </p>
                             <p>
                                 Sebanyak <strong>{{ number_format($arsip->total_presensi, 0, ',', '.') }} data presensi</strong> dari arsip "<strong>{{ $arsip->nama_label }}</strong>" akan dimasukkan kembali ke tabel presensi aktif.
@@ -383,7 +395,9 @@
                 class="bg-white rounded-3xl shadow-2xl border border-garis w-full max-w-lg overflow-hidden animate-in fade-in zoom-in-95 duration-200">
                 <div class="p-4 bg-biru text-white flex items-center justify-between">
                     <h4 class="font-bold text-xs" x-text="previewJudul"></h4>
-                    <button type="button" @click="previewFoto = null" class="text-white hover:text-emas-terang text-base">✕</button>
+                    <button type="button" @click="previewFoto = null" class="text-white hover:text-emas-terang cursor-pointer" aria-label="Tutup">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                    </button>
                 </div>
                 <div class="p-4 bg-krem flex items-center justify-center max-h-[70vh] overflow-auto">
                     <img :src="previewFoto" alt="Foto Bukti" class="max-w-full max-h-[60vh] object-contain rounded-xl shadow-xs">

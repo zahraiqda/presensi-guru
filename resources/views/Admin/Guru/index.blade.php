@@ -38,8 +38,8 @@
         <!-- Alert Notifikasi: Sukses / Error / Peringatan -->
         @if (session('status'))
             <div class="flex items-center gap-3 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-sm shadow-xs animate-in fade-in duration-200">
-                <div class="w-8 h-8 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0 text-sm font-bold shadow-xs">
-                    ✓
+                <div class="w-8 h-8 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow-xs">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
                 </div>
                 <div class="flex-1 font-medium">
                     {{ session('status') }}
@@ -49,8 +49,8 @@
 
         @if (session('error'))
             <div class="flex items-start gap-3 p-4 rounded-2xl bg-red-50 border border-red-200 text-red-900 text-sm shadow-xs animate-in fade-in duration-200">
-                <div class="w-8 h-8 rounded-xl bg-red-600 text-white flex items-center justify-center shrink-0 text-sm font-bold shadow-xs mt-0.5">
-                    ✕
+                <div class="w-8 h-8 rounded-xl bg-red-600 text-white flex items-center justify-center shrink-0 shadow-xs mt-0.5">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/></svg>
                 </div>
                 <div class="flex-1">
                     <p class="font-bold text-red-800">Perhatian:</p>
@@ -84,8 +84,8 @@
                     <input type="text" name="q" value="{{ $keyword }}" placeholder="Cari NIK, Nama, atau Jabatan/Mapel..."
                         class="w-full pl-10 pr-10 py-2.5 rounded-xl border border-garis text-sm text-teks focus:border-biru focus:ring-2 focus:ring-biru/20 outline-none transition-all placeholder-redup/70 bg-white">
                     @if ($keyword)
-                        <a href="{{ route('admin.guru.index') }}" class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-redup hover:text-teks text-xs font-semibold">
-                            ✕
+                        <a href="{{ route('admin.guru.index') }}" class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-redup hover:text-teks" aria-label="Reset pencarian">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
                         </a>
                     @endif
                 </form>
@@ -112,7 +112,7 @@
 
             <!-- Petunjuk Import Alert -->
             <div class="flex items-start gap-3 p-3.5 rounded-xl bg-emas-muda border border-emas/30 text-teks text-xs">
-                <span class="text-base leading-none">💡</span>
+                <svg class="w-4 h-4 text-emas-tua shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                 <div class="leading-relaxed">
                     <strong class="text-biru-tua font-bold">Petunjuk Import CSV:</strong> Gunakan file <code class="px-1.5 py-0.5 rounded bg-white border border-emas/40 font-mono text-biru-tua font-bold">.csv</code> dengan urutan kolom: pertama <strong>NIK (wajib 16 digit angka)</strong>, kedua <strong>Nama Lengkap</strong>, ketiga <strong>Jabatan / Mata Pelajaran</strong> (opsional, contoh: <em>Waka Kesiswaan</em> atau <em>PPKn</em>). Baris pertama header akan dilewati otomatis. Akun login akan otomatis dibuat dengan username & password dari NIK.
                 </div>
@@ -198,8 +198,8 @@
                             <tr>
                                 <td colspan="4" class="px-6 py-12 text-center">
                                     <div class="max-w-xs mx-auto space-y-2">
-                                        <div class="w-12 h-12 rounded-2xl bg-krem text-redup flex items-center justify-center mx-auto text-xl border border-garis">
-                                            👥
+                                        <div class="w-12 h-12 rounded-2xl bg-krem text-redup flex items-center justify-center mx-auto border border-garis">
+                                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
                                         </div>
                                         <p class="font-semibold text-teks">Tidak ada data guru</p>
                                         <p class="text-xs text-redup">
@@ -241,8 +241,8 @@
                     </div>
                 </div>
                 <button type="button" onclick="document.getElementById('modal-import').classList.add('hidden')"
-                    class="absolute top-5 right-5 text-white/70 hover:text-white transition-colors">
-                    ✕
+                    class="absolute top-5 right-5 text-white/70 hover:text-white transition-colors cursor-pointer" aria-label="Tutup">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
                 </button>
             </div>
 

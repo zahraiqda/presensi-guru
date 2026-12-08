@@ -42,8 +42,8 @@
         <!-- Session Status Alert -->
         @if (session('status'))
             <div class="flex items-center gap-3 p-4 rounded-2xl bg-biru-muda border border-biru/20 text-biru-tua text-sm shadow-xs">
-                <div class="w-8 h-8 rounded-xl bg-biru text-emas-terang flex items-center justify-center shrink-0 text-sm font-bold shadow-xs">
-                    ✓
+                <div class="w-8 h-8 rounded-xl bg-biru text-emas-terang flex items-center justify-center shrink-0 shadow-xs">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
                 </div>
                 <div class="flex-1 font-medium">
                     {{ session('status') }}
@@ -53,8 +53,8 @@
 
         @if (session('error'))
             <div class="flex items-center gap-3 p-4 rounded-2xl bg-red-50 border border-red-200 text-red-800 text-sm shadow-xs">
-                <div class="w-8 h-8 rounded-xl bg-red-600 text-white flex items-center justify-center shrink-0 text-sm font-bold shadow-xs">
-                    ✕
+                <div class="w-8 h-8 rounded-xl bg-red-600 text-white flex items-center justify-center shrink-0 shadow-xs">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/></svg>
                 </div>
                 <div class="flex-1 font-medium">
                     {{ session('error') }}
@@ -108,8 +108,8 @@
         <!-- Daftar Arsip Tahun Ajaran Grid -->
         @if ($arsipList->isEmpty())
             <div class="bg-white rounded-3xl border border-garis p-12 text-center shadow-xs space-y-4">
-                <div class="w-16 h-16 mx-auto rounded-3xl bg-blue-50 border border-blue-100 text-biru flex items-center justify-center text-2xl shadow-inner">
-                    📦
+                <div class="w-16 h-16 mx-auto rounded-3xl bg-blue-50 border border-blue-100 text-biru flex items-center justify-center shadow-inner">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"/></svg>
                 </div>
                 <div class="max-w-md mx-auto space-y-1">
                     <h3 class="font-bold text-lg text-teks">Belum Ada Arsip Presensi</h3>
@@ -130,9 +130,9 @@
                         <div>
                             <!-- Header Card: Badge Semester & Tanggal Arsip -->
                             <div class="flex items-start justify-between gap-3 mb-3">
-                                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold border
+                                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold border
                                     {{ $item->semester === 'ganjil' ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : ($item->semester === 'genap' ? 'bg-purple-50 text-purple-700 border-purple-200' : 'bg-blue-50 text-biru border-blue-200') }}">
-                                    <span>🗓️</span>
+                                    <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
                                     <span>{{ $item->semester_label }}</span>
                                 </span>
 

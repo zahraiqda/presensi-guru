@@ -41,8 +41,8 @@
         <!-- Session Status Alert -->
         @if (session('status'))
             <div class="flex items-center gap-3 p-4 rounded-2xl bg-biru-muda border border-biru/20 text-biru-tua text-sm shadow-xs">
-                <div class="w-8 h-8 rounded-xl bg-biru text-emas-terang flex items-center justify-center shrink-0 text-sm font-bold shadow-xs">
-                    ✓
+                <div class="w-8 h-8 rounded-xl bg-biru text-emas-terang flex items-center justify-center shrink-0 shadow-xs">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
                 </div>
                 <div class="flex-1 font-medium">
                     {{ session('status') }}
@@ -53,8 +53,8 @@
         <!-- Filter Rentang Tanggal Card -->
         <div class="bg-white rounded-2xl border border-garis p-5 sm:p-6 shadow-xs">
             <div class="flex items-center gap-2.5 mb-4 text-teks font-bold text-sm">
-                <div class="w-8 h-8 rounded-xl bg-biru-muda text-biru-tua flex items-center justify-center text-sm font-bold border border-biru/20">
-                    📅
+                <div class="w-8 h-8 rounded-xl bg-biru-muda text-biru-tua flex items-center justify-center border border-biru/20">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
                 </div>
                 <div>
                     <h3 class="leading-tight text-biru-tua">Filter Periode Tanggal Laporan</h3>
@@ -91,8 +91,8 @@
         <div class="bg-white rounded-2xl border border-garis p-5 sm:p-6 shadow-xs" x-data="pengaturanLokasi()">
             <div class="flex items-center justify-between pb-4 border-b border-garis mb-5">
                 <div class="flex items-center gap-3">
-                    <div class="w-9 h-9 rounded-xl bg-biru-tua text-emas-terang flex items-center justify-center text-sm font-bold border border-emas/30 shadow-xs">
-                        ⚙️
+                    <div class="w-9 h-9 rounded-xl bg-biru-tua text-emas-terang flex items-center justify-center border border-emas/30 shadow-xs">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
                     </div>
                     <div>
                         <h3 class="font-bold text-biru-tua text-base leading-tight">Standar Jam Kerja & Titik Koordinat Presensi</h3>
@@ -107,7 +107,8 @@
                 @if ($errors->any())
                     <div class="p-4 rounded-xl bg-merah-muda border border-merah/20 text-merah text-xs space-y-1">
                         <p class="font-bold flex items-center gap-1.5">
-                            <span>⚠️</span> Terjadi kesalahan pengisian form:
+                            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+                            <span>Terjadi kesalahan pengisian form:</span>
                         </p>
                         <ul class="list-disc list-inside space-y-0.5">
                             @foreach ($errors->all() as $err)
@@ -121,7 +122,9 @@
                     <!-- Aturan Jam Operasional Presensi Masuk -->
                     <div class="p-4 sm:p-5 bg-krem border border-garis rounded-2xl space-y-3.5">
                         <div class="flex items-center gap-2 text-biru-tua font-bold text-xs uppercase tracking-wider">
-                            <span class="w-6 h-6 rounded-lg bg-hijau-muda text-hijau flex items-center justify-center text-xs">☀️</span>
+                            <span class="w-6 h-6 rounded-lg bg-hijau-muda text-hijau flex items-center justify-center">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                            </span>
                             <span>Operasional Presensi Masuk</span>
                         </div>
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -152,7 +155,9 @@
                     <!-- Aturan Jam Operasional Presensi Pulang -->
                     <div class="p-4 sm:p-5 bg-krem border border-garis rounded-2xl space-y-3.5">
                         <div class="flex items-center gap-2 text-biru-tua font-bold text-xs uppercase tracking-wider">
-                            <span class="w-6 h-6 rounded-lg bg-biru-muda text-biru-tua flex items-center justify-center text-xs">🌙</span>
+                            <span class="w-6 h-6 rounded-lg bg-biru-muda text-biru-tua flex items-center justify-center">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+                            </span>
                             <span>Operasional Presensi Pulang</span>
                         </div>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -178,7 +183,9 @@
                 <div class="p-4 sm:p-5 bg-krem border border-garis rounded-2xl space-y-4">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         <div class="flex items-center gap-2 text-biru-tua font-bold text-xs uppercase tracking-wider">
-                            <span class="w-6 h-6 rounded-lg bg-emas-muda text-emas flex items-center justify-center text-xs">📍</span>
+                            <span class="w-6 h-6 rounded-lg bg-emas-muda text-emas flex items-center justify-center">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                            </span>
                             <span>Koordinat Lokasi & Radius Sekolah</span>
                         </div>
 
@@ -224,7 +231,9 @@
                 <!-- Integrasi WhatsApp Kepala Sekolah (Persetujuan Izin) -->
                 <div class="p-4 sm:p-5 bg-krem border border-garis rounded-2xl space-y-3.5">
                     <div class="flex items-center gap-2 text-biru-tua font-bold text-xs uppercase tracking-wider">
-                        <span class="w-6 h-6 rounded-lg bg-emerald-100 text-[#25D366] flex items-center justify-center text-xs">💬</span>
+                        <span class="w-6 h-6 rounded-lg bg-emerald-100 text-[#25D366] flex items-center justify-center">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+                        </span>
                         <span>Nomor WhatsApp Kepala Sekolah (Persetujuan Izin)</span>
                     </div>
                     <div class="space-y-1 max-w-md">
@@ -313,8 +322,8 @@
                             </div>
                         </div>
                         <button type="button" @click="modalReset = false"
-                            class="absolute top-5 right-5 text-white/80 hover:text-white transition-colors text-lg">
-                            ✕
+                            class="absolute top-5 right-5 text-white/80 hover:text-white transition-colors cursor-pointer" aria-label="Tutup">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
                         </button>
                     </div>
 
@@ -324,7 +333,8 @@
                         
                         <div class="p-4 bg-blue-50 border border-blue-200 rounded-2xl text-xs text-blue-900 space-y-1.5 leading-relaxed">
                             <p class="font-bold flex items-center gap-1.5 text-blue-950">
-                                <span>📦</span> <strong>{{ number_format($totalPresensiAktif ?? 0, 0, ',', '.') }} data presensi</strong> akan diamankan ke menu Arsip Presensi.
+                                <svg class="w-4 h-4 shrink-0 text-blue-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"/></svg>
+                                <span><strong>{{ number_format($totalPresensiAktif ?? 0, 0, ',', '.') }} data presensi</strong> akan diamankan ke menu Arsip Presensi.</span>
                             </p>
                             <p class="text-blue-800">
                                 Setelah diarsipkan, tabel presensi aktif akan dimulai kembali dari <strong>angka 0</strong> untuk tahun ajaran baru. Anda tetap dapat mencari dan mencetak laporan tahun ini kapan saja di menu <strong>Arsip Presensi</strong>.
@@ -411,7 +421,8 @@
                 <div>
                     <div class="flex items-center justify-between mb-3">
                         <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-hijau-muda text-hijau text-xs font-bold border border-hijau/30">
-                            🏆 PALING CEPAT DATANG
+                            <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/></svg>
+                            <span>PALING CEPAT DATANG</span>
                         </span>
                         <span class="text-xs text-redup">Paling Awal</span>
                     </div>
@@ -436,7 +447,8 @@
                 <div>
                     <div class="flex items-center justify-between mb-3">
                         <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-merah-muda text-merah text-xs font-bold border border-merah/30">
-                            ⏰ TERLAMBAT / CHECK-IN AKHIR
+                            <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            <span>TERLAMBAT / CHECK-IN AKHIR</span>
                         </span>
                         <span class="text-xs text-redup">Kedisiplinan</span>
                     </div>
@@ -461,7 +473,8 @@
                 <div>
                     <div class="flex items-center justify-between mb-3">
                         <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emas-muda text-teks text-xs font-bold border border-emas/30">
-                            ⏱️ DURASI KERJA TERPENDEK
+                            <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            <span>DURASI KERJA TERPENDEK</span>
                         </span>
                         <span class="text-xs text-redup">Rerata Harian</span>
                     </div>
@@ -486,7 +499,8 @@
                 <div>
                     <div class="flex items-center justify-between mb-3">
                         <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emas-muda text-teks text-xs font-bold border border-emas/30">
-                            ❓ LUPA ABSEN PULANG
+                            <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+                            <span>LUPA ABSEN PULANG</span>
                         </span>
                         <span class="text-xs text-redup">Tidak Checkout</span>
                     </div>
@@ -511,7 +525,8 @@
                 <div>
                     <div class="flex items-center justify-between mb-3">
                         <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-merah-muda text-merah text-xs font-bold border border-merah/30">
-                            ➕ SERING SAKIT
+                            <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+                            <span>SERING SAKIT</span>
                         </span>
                         <span class="text-xs text-redup">Kesehatan</span>
                     </div>
@@ -536,7 +551,8 @@
                 <div>
                     <div class="flex items-center justify-between mb-3">
                         <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-biru-muda text-biru-tua text-xs font-bold border border-biru/30">
-                            ✉️ SERING IZIN
+                            <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                            <span>SERING IZIN</span>
                         </span>
                         <span class="text-xs text-redup">Perizinan</span>
                     </div>
@@ -561,8 +577,8 @@
         <div class="bg-white rounded-2xl border border-garis shadow-xs overflow-hidden">
             <div class="p-5 sm:p-6 border-b border-garis flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div class="flex items-center gap-3">
-                    <div class="w-9 h-9 rounded-xl bg-biru text-emas-terang flex items-center justify-center text-sm font-bold border border-emas/30 shadow-xs">
-                        📊
+                    <div class="w-9 h-9 rounded-xl bg-biru text-emas-terang flex items-center justify-center border border-emas/30 shadow-xs">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
                     </div>
                     <div>
                         <h3 class="font-bold text-biru-tua text-base leading-tight">Rekapitulasi Kehadiran Guru & Staf</h3>
@@ -638,8 +654,8 @@
         <div class="bg-white rounded-2xl border border-garis shadow-xs overflow-hidden">
             <div class="p-5 sm:p-6 border-b border-garis flex items-center justify-between">
                 <div class="flex items-center gap-3">
-                    <div class="w-9 h-9 rounded-xl bg-biru text-emas-terang flex items-center justify-center text-sm font-bold border border-emas/30 shadow-xs">
-                        🕒
+                    <div class="w-9 h-9 rounded-xl bg-biru text-emas-terang flex items-center justify-center border border-emas/30 shadow-xs">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                     </div>
                     <div>
                         <h3 class="font-bold text-biru-tua text-base leading-tight">Log Riwayat Harian Presensi</h3>
@@ -675,8 +691,8 @@
                                             @if ($log->lat_masuk && $log->long_masuk)
                                                 <a href="https://maps.google.com/?q={{ $log->lat_masuk }},{{ $log->long_masuk }}" target="_blank"
                                                    title="GPS Masuk: {{ number_format((float)$log->lat_masuk, 5) }}, {{ number_format((float)$log->long_masuk, 5) }}"
-                                                   class="hover:opacity-75 transition-opacity" onclick="event.stopPropagation()">
-                                                    📍
+                                                   class="hover:opacity-75 transition-opacity inline-flex items-center" onclick="event.stopPropagation()">
+                                                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
                                                 </a>
                                             @endif
                                         </span>
@@ -691,8 +707,8 @@
                                             @if ($log->lat_pulang && $log->long_pulang)
                                                 <a href="https://maps.google.com/?q={{ $log->lat_pulang }},{{ $log->long_pulang }}" target="_blank"
                                                    title="GPS Pulang: {{ number_format((float)$log->lat_pulang, 5) }}, {{ number_format((float)$log->long_pulang, 5) }}"
-                                                   class="hover:opacity-75 transition-opacity" onclick="event.stopPropagation()">
-                                                    📍
+                                                   class="hover:opacity-75 transition-opacity inline-flex items-center" onclick="event.stopPropagation()">
+                                                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
                                                 </a>
                                             @endif
                                         </span>
@@ -705,15 +721,18 @@
                                         <div class="inline-flex flex-col items-center gap-1">
                                             @if ($log->approval_status === 'disetujui')
                                                 <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold border bg-hijau-muda text-hijau border-hijau/30">
-                                                    ✓ Izin (Disetujui Kepala Sekolah)
+                                                    <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                                                    Izin (Disetujui Kepala Sekolah)
                                                 </span>
                                             @elseif ($log->approval_status === 'ditolak')
                                                 <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold border bg-merah-muda text-merah border-merah/30">
-                                                    ✕ Izin (Ditolak Kepala Sekolah)
+                                                    <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/></svg>
+                                                    Izin (Ditolak Kepala Sekolah)
                                                 </span>
                                             @else
                                                 <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold border bg-emas-muda text-emas-tua border-emas/30">
-                                                    ⏳ Izin (Menunggu Persetujuan)
+                                                    <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                                    Izin (Menunggu Persetujuan)
                                                 </span>
                                                 @if (!empty($log->token_izin))
                                                     <a href="{{ route('izin.approval', ['token' => $log->token_izin]) }}" target="_blank"
@@ -795,7 +814,7 @@
                         this.latitude = posisi.coords.latitude.toFixed(7);
                         this.longitude = posisi.coords.longitude.toFixed(7);
                         this.mencari = false;
-                        this.pesan = '✓ Lokasi koordinat berhasil diperbarui dari GPS perangkat. Jangan lupa klik tombol "Simpan Standar & Lokasi" di bawah.';
+                        this.pesan = 'Lokasi koordinat berhasil diperbarui dari GPS perangkat. Jangan lupa klik tombol "Simpan Standar & Lokasi" di bawah.';
                     }, () => {
                         this.mencari = false;
                         alert('Gagal mengambil titik lokasi GPS. Pastikan izin lokasi diaktifkan pada browser perangkat Anda.');

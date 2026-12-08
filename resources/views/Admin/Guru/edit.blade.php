@@ -48,7 +48,7 @@
                                         ? 'bg-hijau-muda text-hijau border-hijau/30'
                                         : (nikVal.length > 0 ? 'bg-merah-muda text-merah border-merah/30' : 'bg-krem text-redup border-garis')">
                                     <span x-text="nikVal.length"></span>/16 digit
-                                    <span x-show="nikVal.length >= 16">✓</span>
+                                    <svg x-show="nikVal.length >= 16" class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
                                 </span>
                                 <span class="text-[11px] text-redup" x-show="nikVal.length === 0">
                                     Wajib minimal 16 digit angka
@@ -56,8 +56,8 @@
                                 <span class="text-[11px] text-merah font-medium" x-show="nikVal.length > 0 && nikVal.length < 16" x-cloak>
                                     Kurang <span x-text="16 - nikVal.length"></span> digit lagi
                                 </span>
-                                <span class="text-[11px] text-hijau font-semibold" x-show="nikVal.length >= 16" x-cloak>
-                                    ✓ Format NIK valid
+                                <span class="text-[11px] text-hijau font-semibold inline-flex items-center gap-1" x-show="nikVal.length >= 16" x-cloak>
+                                    Format NIK valid
                                 </span>
                             </div>
                         </div>
@@ -156,14 +156,14 @@
                             class="w-full pl-10 pr-10 py-2.5 rounded-xl border border-garis text-sm text-teks focus:border-biru focus:ring-2 focus:ring-biru/20 outline-none transition-all bg-white cursor-pointer font-medium">
                             <option value="">-- Pilih Jabatan / Tugas Mengajar --</option>
                             @foreach ($jabatanList as $kategori => $daftar)
-                                <optgroup label="📂 {{ $kategori }}">
+                                <optgroup label="{{ $kategori }}">
                                     @foreach ($daftar as $item)
                                         <option value="{{ $item }}">{{ $item }}</option>
                                     @endforeach
                                 </optgroup>
                             @endforeach
-                            <optgroup label="⚙️ Pilihan Lainnya">
-                                <option value="Lainnya">➕ Lainnya (Ketik Manual...)</option>
+                            <optgroup label="Pilihan Lainnya">
+                                <option value="Lainnya">Lainnya (Ketik Manual...)</option>
                             </optgroup>
                         </select>
                     </div>

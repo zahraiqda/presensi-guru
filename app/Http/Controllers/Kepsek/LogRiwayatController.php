@@ -71,14 +71,16 @@ class LogRiwayatController extends Controller
         })->values();
 
         if ($status) {
-            $logHarian = $logHarian->filter(function ($item) use ($status) {
-                if (strtolower($status) === 'masuk') {
-                    return ! empty($item->jam_masuk);
-                }
-                if (strtolower($status) === 'pulang') {
-                    return ! empty($item->jam_pulang);
-                }
-                return strtolower($item->status) === strtolower($status);
+            $statusKey = strtolower($status);
+            $logHarian = $logHarian->filter(function ($item) use ($statusKey) {
+                return match ($statusKey) {
+                    'tepat_waktu' => $item->status === 'Hadir' && ! $item->terlambat,
+                    'terlambat' => $item->status === 'Hadir' && $item->terlambat,
+                    'masuk' => ! empty($item->jam_masuk),
+                    'pulang' => ! empty($item->jam_pulang),
+                    'belum_pulang' => $item->status === 'Hadir' && empty($item->jam_pulang),
+                    default => strtolower($item->status) === $statusKey,
+                };
             })->values();
         }
 

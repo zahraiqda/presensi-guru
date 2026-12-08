@@ -61,7 +61,15 @@
                     <label class="block text-xs font-bold text-teks uppercase tracking-wider mb-1.5">Status Presensi</label>
                     <select name="status" class="w-full px-4 py-2.5 rounded-xl border border-garis text-sm text-teks focus:border-biru focus:ring-2 focus:ring-biru/20 outline-none bg-white">
                         <option value="">Semua Status</option>
-                        @foreach (['Hadir' => 'Hadir', 'Sakit' => 'Sakit', 'Izin' => 'Izin', 'masuk' => 'Sudah Masuk', 'pulang' => 'Sudah Pulang'] as $val => $label)
+                        @foreach ([
+                            'Hadir' => 'Hadir',
+                            'tepat_waktu' => 'Hadir (Tepat Waktu)',
+                            'terlambat' => 'Hadir (Terlambat)',
+                            'pulang' => 'Sudah Pulang',
+                            'belum_pulang' => 'Belum Pulang',
+                            'Sakit' => 'Sakit',
+                            'Izin' => 'Izin',
+                        ] as $val => $label)
                             <option value="{{ $val }}" {{ strtolower((string)$status) === strtolower((string)$val) ? 'selected' : '' }}>{{ $label }}</option>
                         @endforeach
                     </select>

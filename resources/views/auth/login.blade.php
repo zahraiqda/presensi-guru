@@ -380,7 +380,7 @@
     </div>
 
     <div class="pengumuman">
-      <b>Pengumuman:</b> Guru & staf yang berhalangan hadir mohon mengajukan izin melalui menu <b>Izin / Sakit</b> sebelum pukul {{ $masukToleransi }}.
+      <b>Pengumuman:</b> Guru & staf yang berhalangan hadir mohon mengajukan keterangan sakit atau izin melalui menu <b>Sakit / Izin</b> pada dashboard Guru & Staf masing-masing.
     </div>
   </section>
 

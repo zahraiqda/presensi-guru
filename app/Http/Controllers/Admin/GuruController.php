@@ -5,11 +5,13 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Guru;
 use App\Models\User;
+use App\Services\GuruImportReader;
 use Illuminate\Http\Request;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\View\View;
+use RuntimeException;
 
 class GuruController extends Controller
 {
@@ -141,17 +143,32 @@ class GuruController extends Controller
         }, 200, $headers);
     }
 
-    public function import(Request $request): RedirectResponse
+    public function import(Request $request, GuruImportReader $reader): RedirectResponse
     {
-        $request->validate(['file_csv' => ['required', 'file', 'mimes:csv,txt']]);
+        $request->validate([
+            'file_csv' => [
+                'required',
+                'file',
+                'max:2048',
+                function (string $attribute, mixed $value, \Closure $fail): void {
+                    $ext = strtolower((string) $value->getClientOriginalExtension());
+                    if (! in_array($ext, ['csv', 'txt', 'xlsx'], true)) {
+                        $fail('Format file harus berupa .csv atau .xlsx (Excel). Jika masih .xls, silakan Save As ke .xlsx atau .csv.');
+                    }
+                },
+            ],
+        ]);
 
-        $path = $request->file('file_csv')->getRealPath();
-        $handle = fopen($path, 'r');
+        $file = $request->file('file_csv');
 
-        // Deteksi delimiter (koma atau titik koma) agar mendukung WPS/Excel versi Indonesia
-        $sampleLine = fgets($handle);
-        $delimiter = (substr_count($sampleLine, ';') > substr_count($sampleLine, ',')) ? ';' : ',';
-        rewind($handle);
+        try {
+            $rows = $reader->readRows(
+                $file->getRealPath(),
+                (string) $file->getClientOriginalExtension()
+            );
+        } catch (RuntimeException $e) {
+            return redirect()->route('admin.guru.index')->with('error', $e->getMessage());
+        }
 
         $baris = 0;
         $berhasil = 0;
@@ -160,21 +177,21 @@ class GuruController extends Controller
         $namaKosong = 0;
         $duplikat = 0;
 
-        while (($data = fgetcsv($handle, 1000, $delimiter)) !== false) {
+        foreach ($rows as $data) {
             $baris++;
 
             // Lewati baris header jika baris pertama atau mengandung kata kunci header
             if ($baris === 1) {
-                $col0 = strtolower(trim($data[0] ?? ''));
-                $col1 = strtolower(trim($data[1] ?? ''));
+                $col0 = strtolower(trim((string) ($data[0] ?? '')));
+                $col1 = strtolower(trim((string) ($data[1] ?? '')));
                 if ($col0 === 'nik' || str_contains($col0, 'nama') || str_contains($col1, 'nama')) {
                     continue;
                 }
             }
 
-            $col0Raw = trim($data[0] ?? '');
-            $col1Raw = trim($data[1] ?? '');
-            $col2Raw = trim($data[2] ?? '');
+            $col0Raw = trim((string) ($data[0] ?? ''));
+            $col1Raw = trim((string) ($data[1] ?? ''));
+            $col2Raw = trim((string) ($data[2] ?? ''));
 
             // Abaikan jika seluruh kolom dalam baris ini kosong (misal sisa baris kosong saat export dari WPS/Excel)
             if ($col0Raw === '' && $col1Raw === '' && $col2Raw === '') {
@@ -223,8 +240,6 @@ class GuruController extends Controller
             $berhasil++;
         }
 
-        fclose($handle);
-
         // Jika tidak ada satupun data yang berhasil diimport
         if ($berhasil === 0) {
             if ($nikTidakSesuai > 0) {
@@ -238,7 +253,7 @@ class GuruController extends Controller
             }
 
             return redirect()->route('admin.guru.index')
-                ->with('error', "Import gagal: File CSV kosong atau tidak ditemukan data guru & staf yang valid.");
+                ->with('error', "Import gagal: File kosong atau tidak ditemukan data guru & staf yang valid.");
         }
 
         // Jika ada data yang berhasil diimport

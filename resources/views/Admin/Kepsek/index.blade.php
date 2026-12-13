@@ -79,10 +79,6 @@
                             <span class="font-mono font-semibold text-teks">{{ $kepsek->username }}</span>
                         </div>
                         <div class="flex justify-between items-center text-redup">
-                            <span>Email:</span>
-                            <span class="font-mono text-teks">{{ $kepsek->email ?? '-' }}</span>
-                        </div>
-                        <div class="flex justify-between items-center text-redup">
                             <span>No. WhatsApp Kepsek:</span>
                             <span class="font-mono font-bold text-biru">{{ $pengaturan->no_wa_kepsek ?? 'Belum Diatur' }}</span>
                         </div>

@@ -76,18 +76,24 @@
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <!-- Search Input -->
                 <form method="GET" class="relative flex-1 max-w-md">
-                    <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-redup">
+                    <button type="submit" title="Cari" aria-label="Cari NIK, Nama, atau Jabatan/Mapel"
+                        class="absolute inset-y-0 left-0 pl-3.5 pr-1 flex items-center text-redup hover:text-biru transition-colors cursor-pointer">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
                         </svg>
-                    </div>
+                    </button>
                     <input type="text" name="q" value="{{ $keyword }}" placeholder="Cari NIK, Nama, atau Jabatan/Mapel..."
-                        class="w-full pl-10 pr-10 py-2.5 rounded-xl border border-garis text-sm text-teks focus:border-biru focus:ring-2 focus:ring-biru/20 outline-none transition-all placeholder-redup/70 bg-white">
+                        class="w-full pl-10 pr-24 py-2.5 rounded-xl border border-garis text-xs text-teks focus:border-biru focus:ring-1 focus:ring-biru outline-none transition-all placeholder-redup/70 bg-white">
                     @if ($keyword)
-                        <a href="{{ route('admin.guru.index') }}" class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-redup hover:text-teks" aria-label="Reset pencarian">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                        <a href="{{ route('admin.guru.index') }}"
+                            class="absolute inset-y-0 right-14 pr-2 flex items-center text-xs text-redup hover:text-merah">
+                            Reset
                         </a>
                     @endif
+                    <button type="submit"
+                        class="absolute inset-y-1.5 right-1.5 px-3 bg-biru hover:bg-biru-tua text-emas-terang text-xs font-semibold rounded-lg transition-colors cursor-pointer">
+                        Cari
+                    </button>
                 </form>
 
                 <!-- Action Buttons -->
@@ -114,7 +120,7 @@
             <div class="flex items-start gap-3 p-3.5 rounded-xl bg-emas-muda border border-emas/30 text-teks text-xs">
                 <svg class="w-4 h-4 text-emas-tua shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                 <div class="leading-relaxed">
-                    <strong class="text-biru-tua font-bold">Petunjuk Import CSV:</strong> Gunakan file <code class="px-1.5 py-0.5 rounded bg-white border border-emas/40 font-mono text-biru-tua font-bold">.csv</code> dengan urutan kolom: pertama <strong>NIK (wajib 16 digit angka)</strong>, kedua <strong>Nama Lengkap</strong>, ketiga <strong>Jabatan / Mata Pelajaran</strong> (opsional, contoh: <em>Waka Kesiswaan</em> atau <em>PPKn</em>). Baris pertama header akan dilewati otomatis. Akun login akan otomatis dibuat dengan username & password dari NIK.
+                    <strong class="text-biru-tua font-bold">Petunjuk Import CSV/Excel:</strong> Gunakan file <code class="px-1.5 py-0.5 rounded bg-white border border-emas/40 font-mono text-biru-tua font-bold">.csv</code> atau <code class="px-1.5 py-0.5 rounded bg-white border border-emas/40 font-mono text-biru-tua font-bold">.xlsx</code> dengan urutan kolom: pertama <strong>NIK (wajib 16 digit angka)</strong>, kedua <strong>Nama Lengkap</strong>, ketiga <strong>Jabatan / Mata Pelajaran</strong> (opsional, contoh: <em>Waka Kesiswaan</em> atau <em>PPKn</em>). Baris pertama header akan dilewati otomatis. Akun login akan otomatis dibuat dengan username & password dari NIK.
                 </div>
             </div>
         </div>
@@ -206,7 +212,7 @@
                                             @if ($keyword)
                                                 Tidak ditemukan guru dengan kata kunci "{{ $keyword }}". Coba cari kata kunci lain.
                                             @else
-                                                Belum ada data guru yang tersimpan. Silakan tambah data baru atau import dari CSV.
+                                                Belum ada data guru yang tersimpan. Silakan tambah data baru atau import dari CSV/Excel.
                                             @endif
                                         </p>
                                     </div>
@@ -226,8 +232,8 @@
 
     </div>
 
-    <!-- Modal Import CSV -->
-    <div id="modal-import" class="hidden fixed inset-0 bg-biru-tua/70 backdrop-blur-xs flex items-center justify-center z-50 p-4">
+    <!-- Modal Import CSV / Excel -->
+    <div id="modal-import" class="{{ $errors->has('file_csv') ? '' : 'hidden' }} fixed inset-0 bg-biru-tua/70 backdrop-blur-xs flex items-center justify-center z-50 p-4">
         <div class="bg-white rounded-3xl shadow-2xl border border-garis w-full max-w-md overflow-hidden animate-in fade-in zoom-in-95 duration-200">
             <!-- Modal Header -->
             <div class="p-6 bg-gradient-to-r from-biru-tua to-biru text-white relative border-b-2 border-emas">
@@ -251,16 +257,16 @@
                 @csrf
                 <div class="space-y-2">
                     <label class="block text-xs font-bold text-teks uppercase tracking-wider">
-                        Pilih File CSV (.csv)
+                        Pilih File CSV / Excel (.csv, .xlsx)
                     </label>
                     <div class="border-2 border-dashed border-garis rounded-2xl p-6 text-center hover:border-biru transition-colors bg-krem">
                         <svg class="w-10 h-10 text-biru mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
                         </svg>
-                        <input type="file" name="file_csv" accept=".csv" required
+                        <input type="file" name="file_csv" accept=".csv,.xlsx" required
                             class="block w-full text-xs text-redup file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-biru file:text-emas-terang hover:file:bg-biru-tua cursor-pointer">
                         <p class="text-[11px] text-redup mt-2">
-                            Format wajib <strong>.csv</strong> • Maksimal ukuran: 2 MB
+                            Format didukung: <strong>.csv</strong> atau <strong>.xlsx</strong> (Excel) • Maksimal ukuran: 2 MB
                         </p>
                     </div>
                     @error('file_csv')
@@ -279,7 +285,7 @@
                     <p>• <strong>Kolom 2: Nama Lengkap</strong> (wajib diisi beserta gelar)</p>
                     <p>• <strong>Kolom 3: Jabatan / Mata Pelajaran</strong> (contoh: Guru Mapel Matematika, Staf TU, Operator)</p>
                     <p class="text-[10px] text-redup/80 pt-1 border-t border-garis/60">
-                        *Jika file Anda di WPS/Excel (.xlsx), silakan simpan ulang (Save As) dengan tipe <strong>CSV (Comma Delimited) (*.csv)</strong>.
+                        *Mendukung file <strong>Excel (.xlsx)</strong> dan <strong>CSV (.csv)</strong>. Jika memakai Excel lama (.xls), silakan Save As ke tipe <strong>Excel Workbook (*.xlsx)</strong> atau <strong>CSV (*.csv)</strong>, dan pastikan kolom NIK berformat Teks agar 16 digit tidak terpotong.
                     </p>
                 </div>
 
